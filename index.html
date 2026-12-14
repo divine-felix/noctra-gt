@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noctra GT — Silence, engineered</title>
+  <meta name="claude:search" content="A dark, premium landing page for a fictional electric sports car. Scrolling spins a real-time 3D car, splits it into labelled parts, rebuilds it and moves the camera into the cabin. Followed by anatomy and interior photo stills, specs and a reserve section. Similar to Apple-style scroll storytelling product pages." />
+  <meta name="description" content="Noctra GT: a concept electric grand tourer. Scroll to spin it, take it apart and step inside — a real-time 3D story built with HTML, CSS, JavaScript and three.js." />
+  <meta name="theme-color" content="#07080a" />
+  <meta property="og:title" content="Noctra GT — Silence, engineered" />
+  <meta property="og:description" content="A scroll-driven 3D car story. Concept site by Divine Felix." />
+  <meta property="og:image" content="images/og.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Lets our modules write `import * as THREE from "three"` without a build step. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#specs">Skip the 3D story</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top">NOCTRA</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#anatomy">Anatomy</a>
+      <a href="#specs">Specs</a>
+      <a href="#reserve" class="nav__cta">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!--
+      THE 3D STORY
+      This section is very tall (--scroll-length in CSS). The canvas inside it is
+      "sticky", so it stays on screen while you scroll through. js/main.js turns
+      how far you've scrolled (0 → 1) into camera moves and part positions,
+      following the script in js/timeline.js.
+    -->
+    <section class="reel" id="reel" aria-label="Noctra GT, in 3D">
+      <div class="reel__sticky">
+        <img class="reel__poster" src="images/poster.webp" alt="The Noctra GT in a dark studio" />
+        <canvas class="reel__canvas" id="reel-canvas" aria-hidden="true"></canvas>
+        <div class="reel__shade" aria-hidden="true"></div>
+
+        <div class="beat beat--hero" id="beat-hero">
+          <p class="eyebrow">Concept electric grand tourer</p>
+          <h1>Silence,<br />engineered.</h1>
+          <p class="beat__hint">Scroll to take it apart</p>
+        </div>
+        <div class="beat beat--left" id="beat-angles">
+          <p class="eyebrow">01 — Every angle</p>
+          <h2>Considered<br />from all sides.</h2>
+        </div>
+        <div class="beat beat--center" id="beat-apart">
+          <p class="eyebrow">02 — Anatomy</p>
+          <h2>Now, take<br />it apart.</h2>
+        </div>
+        <div class="beat beat--right" id="beat-together">
+          <p class="eyebrow">03 — Assembly</p>
+          <h2>And back<br />together.</h2>
+        </div>
+        <div class="beat beat--center" id="beat-inside">
+          <p class="eyebrow">04 — Interior</p>
+          <h2>Step inside.</h2>
+        </div>
+        <div class="beat beat--left" id="beat-closing">
+          <p class="eyebrow">Noctra GT</p>
+          <h2>Every part,<br />in its place.</h2>
+        </div>
+
+        <div class="callouts" id="callouts" aria-hidden="true"></div>
+
+        <div class="reel__hud" aria-hidden="true">
+          <span id="reel-chapter">01 Arrival</span>
+          <div class="reel__progress"><span id="reel-progress"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The same story in plain text: for screen readers, reduced motion and no-WebGL visitors. -->
+    <section class="anatomy" id="anatomy">
+      <p class="eyebrow">Anatomy</p>
+      <h2 class="section-title reveal">Nine parts.<br />One idea.</h2>
+      <figure class="still reveal">
+        <img src="images/exploded.webp" alt="The Noctra GT taken apart: body shell, glass canopy, wheels, motors and battery pack" loading="lazy" width="1536" height="864" />
+        <span class="hotspot" style="--x: 31%; --y: 33%"><b>01</b><em>Body shell</em></span>
+        <span class="hotspot" style="--x: 52%; --y: 11%"><b>02</b><em>Glass canopy</em></span>
+        <span class="hotspot" style="--x: 55%; --y: 67%"><b>03</b><em>Battery pack</em></span>
+        <span class="hotspot" style="--x: 71%; --y: 51%"><b>04</b><em>Twin motors</em></span>
+        <span class="hotspot" style="--x: 15%; --y: 62%"><b>05</b><em>Wheels and brakes</em></span>
+      </figure>
+      <ol class="anatomy__list reveal">
+        <li><span>01</span><h3>Body shell</h3><p>A carbon-fibre monocoque under seven layers of paint and clear coat.</p></li>
+        <li><span>02</span><h3>Glass canopy</h3><p>One piece of UV-cut glass, from the windscreen to the tail.</p></li>
+        <li><span>03</span><h3>Battery pack</h3><p>108 kWh across 40 modules, cooled from below.</p></li>
+        <li><span>04</span><h3>Twin motors</h3><p>One on each axle, 760 hp together.</p></li>
+        <li><span>05</span><h3>Wheels and brakes</h3><p>21-inch forged wheels, carbon-ceramic discs.</p></li>
+        <li><span>06</span><h3>Seats</h3><p>Hand-stitched leather, shaped from 3D body scans.</p></li>
+        <li><span>07</span><h3>Steering</h3><p>A slim wheel with no buttons on it.</p></li>
+        <li><span>08</span><h3>Curved display</h3><p>34 inches that go fully dark on request.</p></li>
+        <li><span>09</span><h3>Three dials</h3><p>Drive mode, volume, climate. Physical.</p></li>
+      </ol>
+    </section>
+
+    <section class="interior" id="interior">
+      <p class="eyebrow">Interior</p>
+      <h2 class="section-title reveal">Quiet, warm,<br />and yours.</h2>
+      <figure class="still reveal">
+        <img src="images/interior.webp" alt="Inside the Noctra GT: leather seats, a slim steering wheel, one curved display and three dials" loading="lazy" width="1536" height="864" />
+        <span class="hotspot" style="--x: 14%; --y: 58%"><b>06</b><em>Seats</em></span>
+        <span class="hotspot" style="--x: 32%; --y: 49%"><b>07</b><em>Steering</em></span>
+        <span class="hotspot" style="--x: 60%; --y: 45%"><b>08</b><em>Curved display</em></span>
+        <span class="hotspot" style="--x: 50%; --y: 62%"><b>09</b><em>Three dials</em></span>
+      </figure>
+    </section>
+
+    <section class="specs" id="specs">
+      <p class="eyebrow">Specifications</p>
+      <h2 class="section-title reveal">Numbers that feel<br />like nothing at all.</h2>
+      <dl class="specs__grid reveal">
+        <div><dt>Power</dt><dd>760<span>hp</span></dd></div>
+        <div><dt>0–100 km/h</dt><dd>2.9<span>s</span></dd></div>
+        <div><dt>Range</dt><dd>720<span>km</span></dd></div>
+        <div><dt>Charge 10–80%</dt><dd>18<span>min</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="reserve" id="reserve">
+      <h2 class="section-title reveal">Your Noctra<br />is waiting.</h2>
+      <p>Concept only. Deliveries never. Admiration welcome.</p>
+      <a class="button" href="#top">Ride it again</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="nav__brand">NOCTRA</span>
+    <p>Noctra GT is a fictional concept. 3D car built in code with three.js. Designed and built by Divine Felix.</p>
+  </footer>
+
+  <script src="js/reveal.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
