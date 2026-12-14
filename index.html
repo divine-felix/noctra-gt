@@ -14,6 +14,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Safety net: if the 3D can't start within 6 seconds (no WebGL, a file failed to load,
+       or a script error), keep the poster image, show the first headline, and say why. -->
+  <script>
+    window.__reelErrors = [];
+    addEventListener("error", (e) => {
+      const t = e.target;
+      __reelErrors.push(t && t.src ? "could not load " + t.src : (e.message || "error") + " (" + (e.filename || "") + ":" + (e.lineno || "") + ")");
+    }, true);
+    addEventListener("unhandledrejection", (e) => __reelErrors.push(String(e.reason)));
+    setTimeout(() => {
+      const root = document.documentElement;
+      if (root.classList.contains("is-ready")) return;
+      root.classList.add("no-webgl");
+      document.getElementById("beat-hero")?.classList.add("is-visible");
+      const s = document.getElementById("reel-status");
+      if (s) s.textContent = "3D view unavailable: " + (__reelErrors.join(" | ") || "it did not start in time");
+    }, 6000);
+  </script>
   <!-- Lets our modules write `import * as THREE from "three"` without a build step. -->
   <script type="importmap">
     {
@@ -147,6 +165,6 @@
   </footer>
 
   <script src="js/reveal.js" defer></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>
