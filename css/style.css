@@ -80,6 +80,7 @@ a { color: inherit; text-decoration: none; }
 .is-ready .reel__poster { opacity: 0; }          /* 3D took over */
 .no-webgl .reel__canvas { display: none; }
 .no-webgl .reel__poster { opacity: 1; }
+.no-webgl .reel { height: 100vh; height: 100svh; }   /* no 3D: skip the long scroll, go straight to the content */
 
 /* Vignette so white text always reads on top of the scene */
 .reel__shade {
