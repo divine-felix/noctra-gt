@@ -21,12 +21,23 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const isSmall = () => window.innerWidth < 768;
 
 // ---------- Renderer ----------
+// If 3D can't start (no WebGL, very old phone, or a bug), keep the poster image,
+// show the first headline, and say why in a status line for screen readers.
+function fallback(err) {
+  document.documentElement.classList.add("no-webgl");
+  document.getElementById("beat-hero")?.classList.add("is-visible");
+  const status = document.getElementById("reel-status");
+  if (status) status.textContent = `3D view unavailable: ${err && err.message ? err.message : err}`;
+  console.error(err);
+}
+window.addEventListener("error", (e) => fallback(e.error || e.message));
+window.addEventListener("unhandledrejection", (e) => fallback(e.reason));
+
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 } catch (err) {
-  // No WebGL (very old phone, or disabled): CSS shows the poster image instead.
-  document.documentElement.classList.add("no-webgl");
+  fallback(err);
   throw err;
 }
 renderer.outputColorSpace = THREE.SRGBColorSpace;
